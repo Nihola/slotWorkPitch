@@ -6,6 +6,8 @@ const v = name => `rgb(var(--${name}) / <alpha-value>)`
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   darkMode: 'class',
+  // Hover styles only on devices that can hover, so taps on phones don't leave cards stuck "hovered"
+  future: { hoverOnlyWhenSupported: true },
   theme: { extend: {
     fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
     colors: {

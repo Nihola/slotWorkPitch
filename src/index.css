@@ -143,3 +143,20 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 5rem);scroll-behavio
   .marquee-track{animation:none}
   .word{filter:none}
 }
+
+/* ---------- Phone quality ---------- */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.no-scrollbar{scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.no-scrollbar::-webkit-scrollbar{display:none}
+@media (max-width:639px){
+  /* iOS zooms into any field under 16px; keep fields at 16px on phones */
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}
+  /* Big blurred blobs are costly on phone GPUs: keep them still and lighter */
+  .animate-blob{animation:none!important;opacity:.7}
+  /* Frosted glass is expensive while scrolling; use a near-opaque surface instead */
+  .glass{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background-color:rgb(var(--surface)/.94)!important}
+}
+/* Touch screens: no sticky hover lift, and comfortable tap targets */
+@media (hover:none){
+  .spotlight::before,:is(a,button).from-brand.to-violet::after{display:none}
+}

@@ -15,8 +15,8 @@ import { t as tr } from '../../i18n'
 const live = allJobs.filter(j => j.moderation === 'approved')
 export const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView?.({ behavior: 'smooth', block: 'start' })
 const cardCls = 'spotlight rounded-3xl border border-line bg-surface p-6'
-const primaryBtn = 'inline-flex items-center gap-2 rounded-2xl bg-gradient-to-br from-brand to-violet px-6 py-3.5 font-bold text-white'
-const ghostBtn = 'inline-flex items-center gap-2 rounded-2xl border border-line-strong bg-surface/60 px-6 py-3.5 font-bold backdrop-blur hover:border-brand/60'
+const primaryBtn = 'inline-flex w-full items-center justify-center gap-2 sm:w-auto rounded-2xl bg-gradient-to-br from-brand to-violet px-6 py-3.5 font-bold text-white'
+const ghostBtn = 'inline-flex w-full items-center justify-center gap-2 sm:w-auto rounded-2xl border border-line-strong bg-surface/60 px-6 py-3.5 font-bold backdrop-blur hover:border-brand/60'
 
 /** A landing section that fades up as it scrolls into view. */
 function Section({ id, eyebrow, title, lead, children }: { id?: string; eyebrow?: string; title: string; lead?: string; children: ReactNode }) {
@@ -71,7 +71,7 @@ export function Hero() {
           <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-mint opacity-60 motion-reduce:hidden" /><span className="relative inline-flex h-2 w-2 rounded-full bg-mint" /></span>
           {tr('Availability-first job matching')}
         </p>
-        <h1 className="mt-5 text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl xl:text-7xl"><Words text={tr('Find work that fits your life.')} /></h1>
+        <h1 className="mt-5 text-[2.75rem] font-extrabold leading-[1.04] tracking-tight sm:text-6xl xl:text-7xl"><Words text={tr('Find work that fits your life.')} /></h1>
         <svg aria-hidden="true" viewBox="0 0 300 14" className="mt-2 h-3 w-48 md:w-64" preserveAspectRatio="none"><path d="M2 10 C 60 2, 120 2, 160 7 S 260 13, 298 4" fill="none" stroke="url(#hero-underline)" strokeWidth="4" strokeLinecap="round" /><defs><linearGradient id="hero-underline"><stop stopColor="#3B5BFF" /><stop offset=".5" stopColor="#7C4DFF" /><stop offset="1" stopColor="#14B87E" /></linearGradient></defs></svg>
         <p className="mt-5 max-w-lg text-lg text-muted md:text-xl">{tr('Most job sites ask what job you want. Slotwork asks when you can work, then matches jobs to your skills, location, and schedule.')}</p>
         <div className="mt-8 flex flex-wrap gap-3">

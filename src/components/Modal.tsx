@@ -24,7 +24,7 @@ export default function Modal({ title, onClose, children }: { title: string; onC
   return (
     <div className="fixed inset-0 z-40 grid place-items-end sm:place-items-center">
       <button type="button" tabIndex={-1} aria-hidden="true" onClick={onClose} className="absolute inset-0 animate-fade-in cursor-default bg-ink/50 backdrop-blur-sm" />
-      <div ref={panel} role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} className="animate-sheet relative max-h-[92vh] w-full overflow-y-auto rounded-t-3xl bg-surface p-6 shadow-lift outline-none sm:max-w-lg sm:rounded-3xl">
+      <div ref={panel} role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} className="animate-sheet relative max-h-[92dvh] w-full overflow-y-auto overscroll-contain rounded-t-3xl bg-surface p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 shadow-lift outline-none sm:max-w-lg sm:rounded-3xl">
         <span aria-hidden="true" className="mx-auto -mt-2 mb-3 block h-1.5 w-10 rounded-full bg-line-strong sm:hidden" />
         <div className="mb-4 flex items-center justify-between"><h2 className="text-xl font-extrabold">{title}</h2>
           <button onClick={onClose} aria-label={t('Close')} className="grid h-9 w-9 place-items-center rounded-lg border border-line"><X size={16} /></button></div>
