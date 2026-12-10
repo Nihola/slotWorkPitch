@@ -32,11 +32,11 @@ export default function ReportModal({ job, onClose }: { job: Job; onClose: () =>
       <p className="text-sm text-muted">{job.title} · {job.company}</p>
       <fieldset className="mt-4"><legend className="text-sm font-bold">{t("What's wrong?")}</legend>
         <div className="mt-2 grid gap-2 sm:grid-cols-2">{REPORT_REASONS.map(r => (
-          <label key={r.id} className={`cursor-pointer rounded-xl border p-3 text-sm font-semibold has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand ${reason === r.id ? 'border-brand bg-brand/5' : 'border-slate-200 dark:border-slate-700'}`}>
+          <label key={r.id} className={`cursor-pointer rounded-xl border p-3 text-sm font-semibold has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand ${reason === r.id ? 'border-brand bg-brand/5' : 'border-line'}`}>
             <input type="radio" name="reason" className="sr-only" checked={reason === r.id} onChange={() => { setReason(r.id); setErr('') }} />{r.label}</label>))}</div>
       </fieldset>
       <label htmlFor="report-details" className="mt-4 block text-sm font-bold">{t('Tell us more (optional)')}</label>
-      <textarea id="report-details" rows={3} maxLength={1000} value={details} onChange={e => setDetails(e.target.value)} className="mt-1 w-full rounded-xl border border-slate-200 bg-transparent p-3 text-sm dark:border-slate-700" />
+      <textarea id="report-details" rows={3} maxLength={1000} value={details} onChange={e => setDetails(e.target.value)} className="mt-1 w-full rounded-xl border border-line bg-transparent p-3 text-sm" />
       {err && <p role="alert" className="mt-3 rounded-xl bg-red-500/10 p-3 text-sm font-semibold text-redfg">{err}</p>}
       <button onClick={submit} disabled={busy} className="mt-4 w-full rounded-xl bg-redfill py-3 font-bold text-white disabled:opacity-60">{busy ? t('Sending…') : t('Send report')}</button>
     </Modal>

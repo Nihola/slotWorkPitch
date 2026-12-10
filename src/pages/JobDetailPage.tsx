@@ -35,15 +35,15 @@ export default function JobDetailPage() {
   const total = days.length * (endHour - startHour)
   const covered = total - m.uncoveredHours
   const pay = job.salaryMin === job.salaryMax ? `$${job.salaryMin}` : `$${job.salaryMin}–${job.salaryMax}`
-  const card = 'rounded-3xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-[#131839]'
+  const card = 'rounded-3xl border border-line bg-surface p-5'
 
   return (
     <div className="grid gap-5 pb-24">
       <Link to="/jobs" className="inline-flex w-fit items-center gap-1 text-sm font-semibold text-muted"><ArrowLeft size={16} />{t('All jobs')}</Link>
       <header className={`${card} flex flex-wrap items-start gap-4`}>
-        <div className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-brand to-violet text-xl font-extrabold text-white">{job.company[0]}</div>
-        <div className="min-w-0 flex-1">
-          <h1 className="text-3xl font-extrabold tracking-tight">{job.title}</h1>
+        <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand to-violet text-xl font-extrabold text-white shadow-glow" aria-hidden="true">{job.company[0]}</div>
+        <div className="min-w-0 flex-1 basis-60">
+          <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{job.title}</h1>
           <p className="mt-1 flex flex-wrap items-center gap-x-3 text-muted">{job.company}
             <VerificationBadge level={job.verification} /></p>
           <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
@@ -60,7 +60,7 @@ export default function JobDetailPage() {
           <h2 className="text-xl font-extrabold">{t('Schedule')}</h2>
           <p className="mb-4 mt-1 text-sm text-muted">{days.map(d => DAYS[d]).join(', ')} · {startHour}:00–{endHour}:00</p>
           <ScheduleTimeline job={job} availability={seeker.availability} />
-          <div className="mt-5 rounded-2xl bg-lav p-4 dark:bg-slate-800/60">
+          <div className="mt-5 rounded-2xl bg-raised p-4">
             <p className="text-3xl font-extrabold">{m.schedule}% <span className="text-base font-semibold text-muted">{t('schedule compatibility')}</span></p>
             <p className="mt-1 text-sm">{m.schedule === 100 ? t('You can cover every required hour.') : m.schedule === 0 ? t('None of the required hours match your availability yet.') : `You can cover ${covered} of ${total} required hours. ${m.uncoveredHours} fall outside your availability.`}</p>
           </div>
@@ -72,21 +72,21 @@ export default function JobDetailPage() {
             <ul className="mt-3 grid gap-3 text-sm">
               {([['Schedule', m.schedule], ['Skills', m.skills], ['Location', m.location], ['Experience', m.experience], ['Preferences', m.preferences]] as const).map(([k, v]) => (
                 <li key={k}><div className="flex justify-between font-semibold"><span>{k}</span><span>{v}%</span></div>
-                  <div className="mt-1 h-2 rounded-full bg-slate-100 dark:bg-slate-800"><div className="h-2 rounded-full bg-gradient-to-r from-brand to-violet transition-all duration-700" style={{ width: `${v}%` }} /></div></li>
+                  <div className="mt-1 h-2 rounded-full bg-slate-100 dark:bg-slate-800"><div className="grow-in h-2 rounded-full bg-gradient-to-r from-brand to-violet transition-all duration-700" style={{ width: `${v}%` }} /></div></li>
               ))}
             </ul>
           </section>
           <section className={card}>
             <h2 className="text-xl font-extrabold">{t('Skills')}</h2>
-            <p className="mt-3 flex flex-wrap gap-2">{job.skills.map(s => <span key={s} className="rounded-full bg-lav px-3 py-1 text-xs font-bold dark:bg-slate-800">{s}</span>)}</p>
+            <p className="mt-3 flex flex-wrap gap-2">{job.skills.map(s => <span key={s} className="rounded-full bg-raised px-3 py-1 text-xs font-bold">{s}</span>)}</p>
           </section>
         </aside>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 p-3 backdrop-blur dark:border-slate-700 dark:bg-[#0A0E26]/95">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 p-3 backdrop-blur dark:bg-[#0A0E26]/95">
         <div className="mx-auto flex max-w-5xl gap-3 px-2">
           <button onClick={() => toggle(job.id)} aria-pressed={isSaved(job.id)}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-3 font-bold dark:border-slate-700"><Bookmark size={16} fill={isSaved(job.id) ? 'currentColor' : 'none'} />{isSaved(job.id) ? t('Saved') : t('Save job')}</button>
+            className="inline-flex items-center gap-2 rounded-xl border border-line px-4 py-3 font-bold"><Bookmark size={16} fill={isSaved(job.id) ? 'currentColor' : 'none'} />{isSaved(job.id) ? t('Saved') : t('Save job')}</button>
           {existing
             ? <Link to={`/applications/${existing.id}`} className="flex-1 rounded-xl bg-mint/15 py-3 text-center font-bold text-mintfg">{t('Applied · View your application')}</Link>
             : <button onClick={() => setApplying(true)} className="flex-1 rounded-xl bg-gradient-to-br from-brand to-violet py-3 font-bold text-white">{t('Apply now')}</button>}

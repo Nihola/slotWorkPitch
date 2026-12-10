@@ -1,6 +1,6 @@
 import path from 'node:path'
 export interface MailConfig { mode: 'smtp' | 'console' | 'disabled'; from: string; appUrl: string; smtp?: { host: string; port: number; secure: boolean; user?: string; pass?: string } }
-export interface Config { dbPath: string; port: number; production: boolean; seedDemo: boolean; adminEmail?: string; adminPassword?: string; staticDir: string | null; trustProxy: boolean; mail: MailConfig }
+export interface Config { dbPath: string; databaseUrl?: string; port: number; production: boolean; seedDemo: boolean; adminEmail?: string; adminPassword?: string; staticDir: string | null; trustProxy: boolean; mail: MailConfig }
 /**
  * Email: SMTP_URL (smtp://user:pass@host:587 or smtps://...) or SMTP_HOST/PORT/USER/PASS/SECURE, plus MAIL_FROM and APP_URL (the public address
  * used inside links; it is never taken from the request, so a forged Host header can't poison reset links).
@@ -24,6 +24,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env, argv: string[] 
   const production = env.NODE_ENV === 'production' || argv.includes('--production')
   return {
     dbPath: env.DATABASE_PATH ?? path.resolve('data', 'slotwork.db'),
+    // Postgres connection string (Neon on Vercel). When set, it replaces the SQLite file entirely.
+    databaseUrl: env.DATABASE_URL || env.POSTGRES_URL || undefined,
     port: Number(env.PORT ?? 3000),
     production,
     // Demo accounts share a public password, so they are OFF in production unless explicitly enabled.

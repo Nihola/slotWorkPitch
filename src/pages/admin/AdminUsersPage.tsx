@@ -23,7 +23,7 @@ export default function AdminUsersPage() {
       {error && <div className={`${card} text-center`}><p className="font-bold">{t('Something went wrong.')}</p><p className="text-slate-400">{t("We couldn't load users. Please try again.")}</p></div>}
       {!error && users === null && Array.from({ length: 4 }, (_, i) => <div key={i} className="h-16 animate-pulse rounded-2xl bg-white/5" />)}
       {users && shown.length === 0 && <div className={`${card} border-dashed text-center`}><p className="font-bold">{t('No users match your search.')}</p></div>}
-      <ul className="grid gap-2">{shown.map(u => (
+      <ul className="stagger grid gap-2">{shown.map(u => (
         <li key={u.id} className="flex flex-wrap items-center gap-3 rounded-2xl border border-white/10 bg-[#0F1430] p-4">
           <div className="min-w-0 flex-1"><p className="truncate font-bold">{u.name}</p><p className="truncate text-sm text-slate-400">{u.email}</p></div>
           <span className={`rounded-full px-3 py-1 text-xs font-bold capitalize ${ROLE_CLS[u.role]}`}>{u.role === 'seeker' ? t('Job seeker') : u.role}</span>

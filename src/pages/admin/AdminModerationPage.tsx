@@ -34,7 +34,7 @@ export default function AdminModerationPage() {
           <button key={l} aria-pressed={filter === l} onClick={() => setFilter(l)} className={`rounded-full border px-3 py-1.5 text-sm font-semibold capitalize ${filter === l ? 'border-cyan-400 bg-cyan-400/10 text-cyanfg' : 'border-white/15 text-slate-300'}`}>{l === 'all' ? `All${queue ? ` (${queue.length})` : ''}` : `${l} (${count(l)})`}</button>))}</div>
         {queue === null && Array.from({ length: 3 }, (_, i) => <div key={i} className="h-24 animate-pulse rounded-2xl bg-white/5" />)}
         {queue && shown.length === 0 && <div className={`${card} border-dashed text-center`}><p className="font-bold">{queue.length === 0 ? t('Nothing is waiting for review.') : t('No jobs match this filter.')}</p><p className="text-slate-400">{t('New submissions will appear here.')}</p></div>}
-        <ul className="grid gap-3">{shown.map(({ job, risk }) => (
+        <ul className="stagger grid gap-3">{shown.map(({ job, risk }) => (
           <li key={job.id} className={`${card} grid gap-3 sm:grid-cols-[1fr_auto] sm:items-center ${risk.level === 'high' ? 'border-l-4 border-l-red-500' : ''}`}>
             <div className="min-w-0"><h2 className="truncate font-bold"><Link to={`/admin/moderation/${job.id}`} className="hover:underline">{job.title}</Link></h2>
               <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-400">{job.company}<VerificationBadge level={job.verification} /><span>{t('Submitted')} {fmtDate(job.postedAt)}</span></p></div>

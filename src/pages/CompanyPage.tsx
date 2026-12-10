@@ -9,7 +9,7 @@ import { applicationService } from '../services/applicationService'
 import type { CompanyProfile } from '../types'
 import { t } from '../i18n'
 
-const card = 'rounded-3xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-[#131839]'
+const card = 'rounded-3xl border border-line bg-surface p-5'
 const INDUSTRIES = ['Food & beverage', 'Education', 'Retail', 'Events', 'Customer support', 'Logistics', 'Office & admin', 'Other']
 export default function CompanyPage() {
   const { session, updateCompany } = useAuth()

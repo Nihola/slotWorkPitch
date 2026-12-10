@@ -24,16 +24,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const timer = useRef<ReturnType<typeof setTimeout>>()
   useEffect(() => {
     authService.restore()
-      .then(async restored => {
-        // Local development uses a shared demo admin account. Do not silently
-        // reopen that privileged session when the app is revisited or refreshed.
-        if (import.meta.env.DEV && restored?.user.role === 'admin') {
-          await authService.logout()
-          setSession(null)
-          return
-        }
-        setSession(restored)
-      })
+      .then(setSession)
       .catch(() => setSession(null))
       .finally(() => setLoading(false))
   }, [])

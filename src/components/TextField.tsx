@@ -1,7 +1,7 @@
 import type { InputHTMLAttributes, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react'
 import { t } from '../i18n'
-const input = 'mt-1 w-full rounded-xl border bg-transparent px-3 py-3 text-sm focus-visible:outline-2 focus-visible:outline-brand'
-const ring = (e?: string) => (e ? 'border-red-500' : 'border-slate-300 dark:border-slate-600')
+const input = 'mt-1.5 w-full rounded-xl border bg-surface px-3.5 py-3 text-sm shadow-sm placeholder:text-muted/70 hover:border-brand/40'
+const ring = (e?: string) => (e ? 'border-red-500' : 'border-line-strong')
 export function TextField({ label, error, id, hint, ...rest }: { label: string; error?: string; id: string; hint?: string } & InputHTMLAttributes<HTMLInputElement>) {
   return (
     <div>

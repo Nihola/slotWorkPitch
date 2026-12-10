@@ -3,7 +3,7 @@ import path from 'node:path'
 import express from 'express'
 import helmet from 'helmet'
 import type { Config } from './config'
-import { all, openDb } from './db.js'
+import { openDb } from './db.js'
 import type { Ctx } from './context'
 import { ApiError, errorHandler } from './http.js'
 import { authenticate } from './auth.js'
@@ -17,18 +17,13 @@ import { notificationRoutes, reportRoutes, savedRoutes } from './routes/misc.js'
 import { adminRoutes } from './routes/admin.js'
 import { ensureAdmin, seedDemo } from './seed.js'
 import { createMailer, type Mailer } from './mail/mailer.js'
-import { persistentAuthEnabled, persistentSaveUser } from './persistentAuth.js'
-import type { UserRow } from './mappers'
 
 export interface AppOptions { now?: () => number; mailer?: Mailer; limits?: { global: number; auth: number } }
 /** Builds the whole server (API + static site). Tests call this with an in-memory database. */
 export async function createApp(cfg: Config, opts: AppOptions = {}) {
-  const db = openDb(cfg.dbPath), ctx: Ctx = { db, cfg, now: opts.now ?? Date.now, mailer: opts.mailer ?? createMailer(cfg.mail) }
+  const db = await openDb({ url: cfg.databaseUrl, file: cfg.dbPath }), ctx: Ctx = { db, cfg, now: opts.now ?? Date.now, mailer: opts.mailer ?? createMailer(cfg.mail) }
   if (cfg.seedDemo) await seedDemo(ctx)
   await ensureAdmin(ctx)
-  if (cfg.seedDemo && persistentAuthEnabled()) {
-    for (const user of all<UserRow>(db, 'SELECT * FROM users WHERE email IN (?,?,?)', 'seeker@demo.test', 'employer@demo.test', 'admin@demo.test')) await persistentSaveUser(user)
-  }
 
   const app = express()
   app.disable('x-powered-by')

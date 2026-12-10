@@ -53,13 +53,13 @@ export default function MessagesPage() {
     finally { setBusy(false) }
   }
   const empty = employer ? 'Your conversations with candidates will appear here.' : 'Your conversations with employers will appear here.'
-  const box = 'rounded-2xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-[#131839]'
+  const box = 'rounded-2xl border border-line bg-surface'
 
   return (
     <div className="grid gap-4 pb-10">
       <h1 className="text-3xl font-extrabold tracking-tight">{tr('Messages')}</h1>
       {convs === null ? <div className="h-96 animate-pulse rounded-2xl bg-slate-200 dark:bg-slate-800" /> : convs.length === 0 ? (
-        <div className="rounded-3xl border border-dashed border-slate-300 p-10 text-center dark:border-slate-600"><p className="font-bold">{empty}</p><p className="text-muted">{employer ? tr('Candidates can message you once they apply.') : tr('Apply to a job to start a conversation.')}</p>
+        <div className="rounded-3xl border border-dashed border-line-strong p-10 text-center"><p className="font-bold">{empty}</p><p className="text-muted">{employer ? tr('Candidates can message you once they apply.') : tr('Apply to a job to start a conversation.')}</p>
           {!employer && <Link to="/jobs" className="mt-3 inline-block font-bold text-brandfg">{tr('Find jobs')}</Link>}</div>
       ) : (
         <div className="grid gap-4 md:h-[620px] md:grid-cols-[300px_1fr]">
@@ -76,22 +76,22 @@ export default function MessagesPage() {
             {!conv ? (<div className="m-auto p-8 text-center"><p className="font-bold">{sel ? tr('We couldn’t find that conversation.') : tr('Select a conversation')}</p><p className="text-sm text-muted">{sel ? '' : tr('Pick one from the list to read and reply.')}</p>
               {sel && <button onClick={() => setParams({})} className="mt-2 font-bold text-brandfg">{tr('Back to conversations')}</button>}</div>) : (<>
               <header className="flex items-center gap-3 border-b border-slate-100 p-3 dark:border-slate-800">
-                <button onClick={() => setParams({})} aria-label={tr('Back to conversations')} className="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 md:hidden dark:border-slate-700"><ArrowLeft size={16} /></button>
+                <button onClick={() => setParams({})} aria-label={tr('Back to conversations')} className="grid h-9 w-9 place-items-center rounded-lg border border-line md:hidden"><ArrowLeft size={16} /></button>
                 <div className="min-w-0"><h2 className="truncate font-bold">{who(conv)}</h2><p className="truncate text-xs text-muted">{conv.jobTitle}{conv.shiftLabel ? ` · ${conv.shiftLabel} shift` : ''}</p></div></header>
-              {app && <div aria-label={tr('Application context')} className="flex flex-wrap items-center gap-x-3 gap-y-1 bg-lav px-3 py-2 text-xs dark:bg-slate-800/60"><b>{tr('Application')}</b><span>{app.jobTitle}</span>{app.shiftLabel && <span>{app.shiftLabel} {app.shiftStart}:00–{app.shiftEnd}:00</span>}<StatusBadge status={app.status} />
+              {app && <div aria-label={tr('Application context')} className="flex flex-wrap items-center gap-x-3 gap-y-1 bg-raised px-3 py-2 text-xs"><b>{tr('Application')}</b><span>{app.jobTitle}</span>{app.shiftLabel && <span>{app.shiftLabel} {app.shiftStart}:00–{app.shiftEnd}:00</span>}<StatusBadge status={app.status} />
                 <Link to={employer ? '/employer/applications' : `/applications/${app.id}`} className="ml-auto font-bold text-brandfg">{tr('View application')}</Link></div>}
               <div role="log" aria-live="polite" aria-label={tr('Messages')} className="flex-1 space-y-3 overflow-y-auto p-4">
                 {msgs.map(m => { const mine = m.senderId === user.id; return (
-                  <div key={m.id} className={`flex ${mine ? 'justify-end' : 'justify-start'}`}><div className={`max-w-[80%] rounded-2xl px-4 py-2 text-sm ${mine ? 'rounded-br-md bg-brand text-white' : 'rounded-bl-md bg-slate-100 dark:bg-slate-800'}`}>
+                  <div key={m.id} className={`flex ${mine ? 'justify-end' : 'justify-start'}`}><div className={`animate-bubble max-w-[80%] rounded-2xl px-4 py-2 text-sm shadow-soft ${mine ? 'origin-bottom-right rounded-br-md bg-gradient-to-br from-brand to-[#5a4dff] text-white' : 'origin-bottom-left rounded-bl-md bg-raised'}`}>
                     <p className="whitespace-pre-wrap break-words">{m.body}</p><p className={`mt-1 text-[10px] ${mine ? 'text-white' : 'text-muted'}`}>{mine ? tr('You') : m.senderName} · {relativeTime(m.sentAt)}</p></div></div>) })}
                 <div ref={end} /></div>
               <div className="border-t border-slate-100 p-3 dark:border-slate-800">
                 {err && <p role="alert" className="mb-2 text-xs font-semibold text-redfg">{err}</p>}
                 <div className="flex items-end gap-2">
-                  <button type="button" onClick={() => toast(tr("Attachments aren't available in this prototype yet."))} aria-label={tr('Attach a file')} className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-slate-200 dark:border-slate-700"><Paperclip size={18} /></button>
+                  <button type="button" onClick={() => toast(tr("Attachments aren't available in this prototype yet."), 'info')} aria-label={tr('Attach a file')} className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-line"><Paperclip size={18} /></button>
                   <label htmlFor="composer" className="sr-only">{tr('Type a message')}</label>
                   <textarea id="composer" rows={1} value={text} onChange={e => { setText(e.target.value); setErr('') }} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send() } }}
-                    placeholder={tr('Type a message…')} className="max-h-32 min-h-[44px] flex-1 resize-none rounded-xl border border-slate-300 bg-transparent px-3 py-2.5 text-sm dark:border-slate-600" />
+                    placeholder={tr('Type a message…')} className="max-h-32 min-h-[44px] flex-1 resize-none rounded-xl border border-line-strong bg-transparent px-3 py-2.5 text-sm" />
                   <button type="button" onClick={send} disabled={busy} aria-label={tr('Send message')} className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand text-white disabled:opacity-50"><Send size={18} /></button></div>
                 <p className="mt-1 text-[11px] text-muted">{tr('Enter to send, Shift+Enter for a new line.')}</p></div></>)}
           </section>

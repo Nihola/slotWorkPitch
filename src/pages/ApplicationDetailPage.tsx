@@ -23,10 +23,10 @@ export default function ApplicationDetailPage() {
   const withdraw = async () => {
     setBusy(true)
     try { await applicationService.withdraw(app.id); toast(t('Application withdrawn')); setConfirm(false); load() }
-    catch (e) { toast(e instanceof ApplicationError ? e.message : t("We couldn't withdraw your application. Please try again.")) }
+    catch (e) { toast(e instanceof ApplicationError ? e.message : t("We couldn't withdraw your application. Please try again."), 'error') }
     finally { setBusy(false) }
   }
-  const card = 'rounded-3xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-[#131839]'
+  const card = 'rounded-3xl border border-line bg-surface p-5'
   const notes = app.history.filter(h => h.note)
   return (
     <div className="grid gap-5 pb-16">
@@ -40,13 +40,13 @@ export default function ApplicationDetailPage() {
           {notes.length > 0 && <ul className="mt-4 grid gap-2 border-t border-slate-100 pt-4 text-sm dark:border-slate-800">{notes.map(n => <li key={n.at}><b>{t('Note from')} {app.company}:</b> {n.note}</li>)}</ul>}</section>
         <aside className="grid gap-3">
           <Link to={`/messages?c=${app.conversationId}`} className="rounded-xl bg-gradient-to-br from-brand to-violet py-3 text-center font-bold text-white">{t('Message employer')}</Link>
-          <Link to={`/jobs/${app.jobId}`} className="rounded-xl border border-slate-300 py-3 text-center font-bold dark:border-slate-600">{t('View job')}</Link>
+          <Link to={`/jobs/${app.jobId}`} className="rounded-xl border border-line-strong py-3 text-center font-bold">{t('View job')}</Link>
           {!FINAL.includes(app.status) && <button onClick={() => setConfirm(true)} className="rounded-xl border border-red-500/40 py-3 font-bold text-redfg">{t('Withdraw application')}</button>}
           {app.message && <div className={`${card} text-sm`}><b>{t('Your message')}</b><p className="mt-1 text-slate-600 dark:text-slate-300">“{app.message}”</p></div>}
         </aside>
       </div>
       {confirm && <Modal title={t('Withdraw this application?')} onClose={() => setConfirm(false)}><p className="text-sm text-muted">{app.company} {t("will be told you're no longer interested. You can apply again later.")}</p>
-        <div className="mt-5 grid gap-2 sm:grid-cols-2"><button onClick={() => setConfirm(false)} className="rounded-xl border border-slate-300 py-3 font-bold dark:border-slate-600">{t('Keep it')}</button><button onClick={withdraw} disabled={busy} className="rounded-xl bg-redfill py-3 font-bold text-white disabled:opacity-60">{busy ? t('Withdrawing…') : t('Withdraw')}</button></div></Modal>}
+        <div className="mt-5 grid gap-2 sm:grid-cols-2"><button onClick={() => setConfirm(false)} className="rounded-xl border border-line-strong py-3 font-bold">{t('Keep it')}</button><button onClick={withdraw} disabled={busy} className="rounded-xl bg-redfill py-3 font-bold text-white disabled:opacity-60">{busy ? t('Withdrawing…') : t('Withdraw')}</button></div></Modal>}
     </div>
   )
 }

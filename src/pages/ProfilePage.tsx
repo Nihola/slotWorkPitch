@@ -8,7 +8,7 @@ import type { Availability } from '../types'
 import { t as tr } from '../i18n'
 
 const DAYS = [tr('Monday'), tr('Tuesday'), tr('Wednesday'), tr('Thursday'), tr('Friday'), tr('Saturday'), tr('Sunday')]
-const card = 'rounded-3xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-[#131839]'
+const card = 'rounded-3xl border border-line bg-surface p-5'
 export default function ProfilePage() {
   const { session } = useAuth()
   const p = session!.profile!
@@ -24,18 +24,18 @@ export default function ProfilePage() {
   return (
     <div className="grid gap-5 pb-16">
       <header className={`${card} flex flex-wrap items-center gap-4`}>
-        <div className="grid h-20 w-20 place-items-center rounded-full bg-gradient-to-br from-brand to-violet text-3xl font-extrabold text-white" aria-hidden="true">{p.name[0]}</div>
-        <div className="min-w-0 flex-1"><h1 className="text-3xl font-extrabold tracking-tight">{p.name}</h1><p className="text-muted">{p.headline}</p>
+        <div className="grid h-20 w-20 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand to-violet text-3xl font-extrabold text-white shadow-glow ring-4 ring-brand/15" aria-hidden="true">{p.name[0]}</div>
+        <div className="min-w-0 flex-1 basis-56"><h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{p.name}</h1><p className="text-muted">{p.headline}</p>
           <p className="mt-1 flex flex-wrap items-center gap-x-4 text-sm text-muted"><span className="inline-flex items-center gap-1"><MapPin size={14} />{[p.district, p.city].filter(Boolean).join(', ')}</span>
             <span className="inline-flex items-center gap-1"><Star size={14} className="text-amberfg" fill="currentColor" />{p.rating ? p.rating.toFixed(1) : tr('No ratings yet')}</span>
             <span>{accepted === null ? '…' : accepted} {tr('job')}{accepted === 1 ? '' : tr('s')} {tr('accepted')}</span></p></div>
         <Link to="/onboarding" className="rounded-xl bg-brand px-5 py-2.5 font-bold text-white">{tr('Edit profile')}</Link>
       </header>
       <section className={card} aria-labelledby="str-h"><div className="flex justify-between"><h2 id="str-h" className="text-lg font-extrabold">{tr('Profile strength')}</h2><b>{strength}%</b></div>
-        <div className="mt-2 h-3 rounded-full bg-slate-200 dark:bg-slate-700"><div className="h-3 rounded-full bg-gradient-to-r from-brand to-violet transition-all duration-700" style={{ width: `${strength}%` }} /></div>
+        <div className="mt-2 h-3 rounded-full bg-slate-200 dark:bg-slate-700"><div className="grow-in h-3 rounded-full bg-gradient-to-r from-brand to-violet transition-all duration-700" style={{ width: `${strength}%` }} /></div>
         {tips.length > 0 ? <ul className="mt-3 list-disc pl-5 text-sm text-muted">{tips.map(t => <li key={t}>{t}</li>)}</ul> : <p className="mt-2 text-sm text-muted">{tr('Your profile is complete. Employers can see everything they need.')}</p>}</section>
       <div className="grid gap-5 md:grid-cols-2">
-        <section className={card} aria-labelledby="sk-h"><h2 id="sk-h" className="text-lg font-extrabold">{tr('Skills')}</h2><p className="mt-2 flex flex-wrap gap-2">{p.skills.map(s => <span key={s} className="rounded-full bg-lav px-3 py-1 text-sm font-semibold dark:bg-slate-800">{s}</span>)}</p></section>
+        <section className={card} aria-labelledby="sk-h"><h2 id="sk-h" className="text-lg font-extrabold">{tr('Skills')}</h2><p className="mt-2 flex flex-wrap gap-2">{p.skills.map(s => <span key={s} className="rounded-full bg-raised px-3 py-1 text-sm font-semibold">{s}</span>)}</p></section>
         <section className={card} aria-labelledby="bg-h"><h2 id="bg-h" className="text-lg font-extrabold">{tr('Background')}</h2>
           <dl className="mt-2 grid gap-1 text-sm"><div className="flex justify-between gap-3"><dt className="text-muted">{tr('Education')}</dt><dd>{p.education || '—'}</dd></div><div className="flex justify-between gap-3"><dt className="text-muted">{tr('Experience')}</dt><dd>{p.experience || '—'}</dd></div>
             <div className="flex justify-between gap-3"><dt className="text-muted">{tr('Preferred work')}</dt><dd className="text-right">{p.jobTypes?.join(', ') || '—'}</dd></div><div className="flex justify-between gap-3"><dt className="text-muted">{tr('Remote jobs')}</dt><dd>{p.remoteOk ? tr('Open to remote') : tr('Local only')}</dd></div></dl></section>

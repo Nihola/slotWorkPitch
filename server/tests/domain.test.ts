@@ -64,7 +64,7 @@ describe('moderation', () => {
     err(await seeker.get('/api/jobs/j8'), 404); expect((await admin.get('/api/admin/queue')).body).toHaveLength(0)
     const reviewed = (await admin.get('/api/admin/reviewed')).body
     expect(reviewed.map((e: any) => e.action)).toEqual(['request_changes', 'reject', 'approve']); expect(reviewed[1]).toMatchObject({ reason: 'Asks candidates to pay a fee, which is not allowed.', actorName: 'Platform Admin' })
-    const notes = all<{ user_id: string; body: string; kind: string }>(m.db, "SELECT user_id, body, kind FROM notifications WHERE kind IN ('job.approved','job.rejected','job.changes') ORDER BY created_at, rowid")
+    const notes = await all<{ user_id: string; body: string; kind: string }>(m.db, "SELECT user_id, body, kind FROM notifications WHERE kind IN ('job.approved','job.rejected','job.changes') ORDER BY created_at, rowid")
     expect(notes.map(n => `${n.user_id}:${n.kind}`)).toEqual(['e9:job.approved', 'e8:job.rejected', 'e7:job.changes']); expect(notes[0].body).toBe('Your job “Delivery helper” is now live.')
     const rev = (await admin.get('/api/admin/review/j8')).body; expect(rev.reports).toHaveLength(2); expect(rev.jobLog).toHaveLength(1); expect(rev.job.moderationNote).toMatch(/pay a fee/); err(await admin.get('/api/admin/review/zzz'), 404)
   })

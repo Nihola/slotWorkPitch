@@ -320,7 +320,7 @@ describe('other admin pages', () => {
     await u.selectOptions(screen.getByLabelText('Status'), 'Rejected'); expect(screen.getByText('No jobs with this status.')).toBeTruthy()
 
     await u.click(adminNav('Users')); await screen.findByRole('heading', { name: 'Users' }); await screen.findByText('seeker@demo.test', {}, T)
-    expect(screen.getAllByRole('listitem').length).toBe(3)
+    expect(screen.getAllByRole('listitem').length).toBe(8)   // 3 demo logins + 5 sample applicants
     await u.type(screen.getByLabelText('Search users'), 'employer'); expect(screen.getAllByRole('listitem').length).toBe(1)
     await u.clear(screen.getByLabelText('Search users')); await u.selectOptions(screen.getByLabelText('Role'), 'admin'); expect(screen.getAllByRole('listitem').length).toBe(1)
     await u.type(screen.getByLabelText('Search users'), 'zzz'); expect(screen.getByText('No users match your search.')).toBeTruthy()
@@ -355,11 +355,11 @@ describe('applications, hiring and messaging', () => {
 
     signOut(); await mountReady('/login', 'Welcome back'); await login(u, 'Employer')
     await screen.findByRole('heading', { name: GREET, level: 1 }, T)
-    expect(await screen.findByRole('link', { name: 'Notifications, 1 unread' }, T)).toBeTruthy()
+    expect(await screen.findByRole('link', { name: 'Notifications, 2 unread' }, T)).toBeTruthy()   // the new application + one seeded applicant
     await u.click(mainNav('Applications')); await screen.findByRole('heading', { name: 'Applications', level: 1 })
     expect((await screen.findAllByRole('heading', { name: 'Dilnoza K.', level: 2 }, T)).length).toBe(2)
     await u.selectOptions(screen.getByLabelText('Job'), 'English tutor')
-    expect(screen.getAllByRole('heading', { level: 2 }).length).toBe(1)
+    expect(screen.getAllByRole('heading', { level: 2 }).length).toBe(2)   // Dilnoza + seeded applicant Nilufar
     expect(screen.getByText(/I can start Monday/)).toBeTruthy()
     await u.click(screen.getByRole('button', { name: 'Shortlist: Dilnoza K.' }))
     await u.click(await screen.findByRole('button', { name: 'Invite to interview: Dilnoza K.' }, T))
@@ -367,7 +367,7 @@ describe('applications, hiring and messaging', () => {
     expect(await within(screen.getByRole('list')).findByText('Interview', {}, T)).toBeTruthy()   // wait for the invitation to finish
     await u.click(await screen.findByRole('button', { name: 'Accept: Dilnoza K.' }, T))
     expect(await within(screen.getByRole('list')).findByText('Accepted', {}, T)).toBeTruthy()
-    await u.click(screen.getByRole('link', { name: 'Message' }))
+    await u.click(screen.getAllByRole('link', { name: 'Message' }).find(l => l.closest('li')?.textContent?.includes('Dilnoza K.'))!)
     expect(await within(await screen.findByRole('log', { name: 'Messages' }, T)).findByText('I can start Monday.', {}, T)).toBeTruthy()
     await u.type(screen.getByLabelText('Type a message'), 'Great, see you Monday!{Enter}')
     expect(await within(screen.getByRole('log', { name: 'Messages' })).findByText('Great, see you Monday!', {}, T)).toBeTruthy()

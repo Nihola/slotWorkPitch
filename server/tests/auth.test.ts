@@ -142,12 +142,12 @@ describe('request hardening', () => {
       expect((await c.get(p)).status, p).toBe(401)
     for (const p of ['/api/applications', '/api/reports', '/api/admin/jobs/j8/approve']) expect((await c.post(p, {})).status, p).toBe(401)
   })
-  it('passwords are stored salted and hashed, never in plain text', () => {
-    const rows = all<{ pw_hash: string }>(s.db, 'SELECT pw_hash FROM users')
+  it('passwords are stored salted and hashed, never in plain text', async () => {
+    const rows = await all<{ pw_hash: string }>(s.db, 'SELECT pw_hash FROM users')
     expect(rows.length).toBeGreaterThan(3)
     for (const r of rows) { expect(r.pw_hash).toMatch(/^scrypt\$/); expect(r.pw_hash).not.toMatch(/demo1234|longenough1/) }
     expect(new Set(rows.map(r => r.pw_hash)).size).toBe(rows.length)   // the three demo users share a password but not a hash
-    const sess = all<{ id: string }>(s.db, 'SELECT id FROM sessions'); for (const x of sess) expect(x.id).toMatch(/^[0-9a-f]{64}$/)   // only token hashes are stored
+    const sess = await all<{ id: string }>(s.db, 'SELECT id FROM sessions'); for (const x of sess) expect(x.id).toMatch(/^[0-9a-f]{64}$/)   // only token hashes are stored
   })
 })
 

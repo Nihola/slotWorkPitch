@@ -29,7 +29,7 @@ export async function startServer(over: Partial<Config> = {}, opts: AppOptions =
   const server: Server = await new Promise(res => { const s = app.listen(0, '127.0.0.1', () => res(s)) })
   const url = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
   return { mailer: (opts.mailer as MemoryMailer) ?? mailer, outbox: ((opts.mailer as MemoryMailer) ?? mailer).outbox, url, clock, db, client: () => new Client(url), as: async email => { const c = new Client(url); await c.login(email); return c },
-    close: async () => { await new Promise<void>(r => server.close(() => r())); close() } }
+    close: async () => { await new Promise<void>(r => server.close(() => r())); await close() } }
 }
 export const SEEKER = 'seeker@demo.test', EMPLOYER = 'employer@demo.test', ADMIN = 'admin@demo.test'
 /** A valid job body as the wizard sends it. */

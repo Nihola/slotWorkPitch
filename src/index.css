@@ -1,15 +1,145 @@
 @tailwind base;@tailwind components;@tailwind utilities;
-body{@apply bg-lav text-ink font-sans antialiased}
-.dark body{@apply bg-[#0A0E26] text-slate-100}
+
+/* ---------- Theme tokens (RGB triplets so Tailwind can apply opacity) ---------- */
+:root{
+  --canvas:246 246 252; --surface:255 255 255; --raised:243 242 255; --line:226 229 240; --line-strong:203 208 224;
+  /* text and fill colours tuned to pass WCAG AA (4.5:1) */
+  --brandfg:#334FDE;--mintfg:#0C724E;--amberfg:#8E5C06;--redfg:#B13232;--cyanfg:#066B84;--skyfg:#02679B;--violetfg:#6941D9;--muted:#566377;--mintfill:#0E845B;--amberfill:#A26807;--redfill:#D53D3D;
+  color-scheme: light;
+}
+.dark{
+  --canvas:9 12 34; --surface:19 24 57; --raised:27 33 74; --line:39 46 92; --line-strong:58 66 120;
+  --brandfg:#7C91FF;--mintfg:#20BC84;--amberfg:#F59E0B;--redfg:#F37171;--cyanfg:#41AAC4;--skyfg:#46A5D6;--violetfg:#A584FF;--muted:#8D9AB0;
+  color-scheme: dark;
+}
+
+@layer base {
+  /* decorative glows may extend past the edges; never let them create sideways scrolling */
+  html,body{overflow-x:clip}
+  body{@apply bg-canvas text-ink font-sans antialiased;text-rendering:optimizeLegibility}
+  .dark body{@apply text-slate-100}
+  /* soft brand glow behind every page; fixed so it doesn't repaint on scroll */
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(60rem 40rem at 85% -10%,rgb(124 77 255 / .10),transparent 60%),radial-gradient(50rem 36rem at -10% 10%,rgb(59 91 255 / .09),transparent 60%)}
+  .dark body::before{background:radial-gradient(60rem 40rem at 85% -10%,rgb(124 77 255 / .22),transparent 60%),radial-gradient(50rem 36rem at -10% 10%,rgb(59 91 255 / .18),transparent 60%)}
+  h1,h2,h3{text-wrap:balance;letter-spacing:-.02em}
+  ::selection{background:rgb(59 91 255 / .22)}
+  /* one consistent, visible focus ring for keyboard users */
+  :focus-visible{outline:2px solid #3B5BFF;outline-offset:2px;border-radius:.5rem}
+  input,select,textarea{transition:border-color .15s,box-shadow .15s}
+  input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;border-color:#3B5BFF !important;box-shadow:0 0 0 4px rgb(59 91 255 / .18)}
+  /* every button and link gets a short transition and a press effect */
+  a,button,[role=tab]{transition:color .15s,background-color .15s,border-color .15s,box-shadow .2s,transform .2s cubic-bezier(.16,1,.3,1),opacity .15s}
+  button:not(:disabled):active,a[class*="bg-"][class*="rounded"]:active{transform:scale(.97)}
+}
 
 /* keep content clear of phone notches and home bars */
 #root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 5rem);scroll-behavior:smooth}
 
-/* Text and fill colours tuned to pass WCAG AA (4.5:1) in both themes */
-:root{--brandfg:#334FDE;--mintfg:#0C724E;--amberfg:#8E5C06;--redfg:#B13232;--cyanfg:#066B84;--skyfg:#02679B;--violetfg:#6941D9;--muted:#566377;--mintfill:#0E845B;--amberfill:#A26807;--redfill:#D53D3D}
-.dark{--brandfg:#7C91FF;--mintfg:#20BC84;--amberfg:#F59E0B;--redfg:#F37171;--cyanfg:#41AAC4;--skyfg:#46A5D6;--violetfg:#A584FF;--muted:#8D9AB0}
+@layer components {
+  /* A grid's implicit column is `auto`, which grows to its widest child's min-content (e.g. the 560px schedule grid) and
+     pushes the page past a phone screen. minmax(0,1fr) lets tracks shrink; grid-cols-* utilities still override this. */
+  .grid { grid-template-columns: minmax(0, 1fr); }
 
-/* A grid's implicit column is `auto`, which grows to its widest child's min-content (e.g. the 560px schedule grid) and
-   pushes the page past a phone screen. minmax(0,1fr) lets tracks shrink; grid-cols-* utilities still override this. */
-@layer components { .grid { grid-template-columns: minmax(0, 1fr); } }
+  /* Cards: any surface with a border lifts slightly; linked/hoverable ones lift more */
+  .bg-surface.border{box-shadow:0 1px 2px rgb(11 16 48 / .04),0 4px 16px -4px rgb(11 16 48 / .07)}
+  .dark .bg-surface.border{box-shadow:0 1px 0 rgb(255 255 255 / .03) inset,0 8px 24px -12px rgb(0 0 0 / .5)}
+  a.bg-surface.border:hover,article.bg-surface.border:hover{box-shadow:0 2px 4px rgb(11 16 48 / .05),0 16px 32px -8px rgb(11 16 48 / .14)}
+
+  /* Primary actions: the brand gradient gets depth, a glow on hover and a sheen */
+  .from-brand.to-violet{background-size:150% 150%;background-position:0% 50%}
+  :is(a,button).from-brand.to-violet{box-shadow:0 6px 18px -6px rgb(59 91 255 / .5)}
+  :is(a,button).from-brand.to-violet:not(:disabled):hover{background-position:100% 50%;box-shadow:0 10px 28px -6px rgb(59 91 255 / .6);transform:translateY(-1px)}
+  :is(a,button).bg-brand:not(:disabled):hover{filter:brightness(1.08);box-shadow:0 8px 22px -8px rgb(59 91 255 / .6)}
+
+  /* Skeletons: a moving sheen instead of a blink */
+  .animate-pulse{animation:shimmer 1.6s linear infinite;background-image:linear-gradient(90deg,transparent 0%,rgb(255 255 255 / .55) 50%,transparent 100%);background-size:200% 100%}
+  .dark .animate-pulse{background-image:linear-gradient(90deg,transparent 0%,rgb(255 255 255 / .06) 50%,transparent 100%)}
+
+  /* Glass: translucent panels for the sticky header and floating UI */
+  .glass{background:rgb(var(--surface) / .72);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px)}
+
+  .text-gradient{background:linear-gradient(110deg,#3B5BFF 10%,#7C4DFF 50%,#14B87E 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .dark .text-gradient{background:linear-gradient(110deg,#7C91FF 10%,#A584FF 50%,#3DDC9A 95%);-webkit-background-clip:text;background-clip:text}
+
+  /* Page enter: every route's content fades up */
+  .page-enter{animation:fade-up .45s cubic-bezier(.16,1,.3,1) both}
+  /* Lists: direct children of .stagger cascade in (first 12, then together) */
+  .stagger>*{animation:fade-up .5s cubic-bezier(.16,1,.3,1) both}
+  .stagger>*:nth-child(2){animation-delay:40ms}.stagger>*:nth-child(3){animation-delay:80ms}.stagger>*:nth-child(4){animation-delay:120ms}
+  .stagger>*:nth-child(5){animation-delay:160ms}.stagger>*:nth-child(6){animation-delay:200ms}.stagger>*:nth-child(7){animation-delay:240ms}
+  .stagger>*:nth-child(8){animation-delay:280ms}.stagger>*:nth-child(9){animation-delay:320ms}.stagger>*:nth-child(10){animation-delay:360ms}
+  .stagger>*:nth-child(11){animation-delay:400ms}.stagger>*:nth-child(n+12){animation-delay:440ms}
+
+  /* Scroll reveal (landing page): hidden until useReveal marks it visible */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+  .reveal.is-visible{opacity:1;transform:none}
+}
+
+/* ---------- Interaction layer ---------- */
+@layer components {
+  /* Cursor spotlight: a soft glow follows the pointer across cards (pointer devices only; vars set in main.tsx) */
+  @media (hover: hover) {
+    .spotlight{position:relative;isolation:isolate}
+    .spotlight::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+      background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgb(59 91 255 / .09),transparent 65%)}
+    .dark .spotlight::before{background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgb(124 145 255 / .14),transparent 65%)}
+    .spotlight:hover::before{opacity:1}
+  }
+
+  /* Primary buttons: a light sheen sweeps across on hover */
+  :is(a,button).from-brand.to-violet{position:relative;overflow:hidden;isolation:isolate}
+  :is(a,button).from-brand.to-violet::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;transform:translateX(-120%) skewX(-20deg);
+    background:linear-gradient(90deg,transparent,rgb(255 255 255 / .28),transparent);transition:transform .7s cubic-bezier(.16,1,.3,1)}
+  :is(a,button).from-brand.to-violet:not(:disabled):hover::after{transform:translateX(120%) skewX(-20deg)}
+
+  /* Rotating gradient border (hero demo card) */
+  @property --angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+  .glow-border{position:relative}
+  .glow-border::before{content:"";position:absolute;inset:-1.5px;z-index:-1;border-radius:inherit;padding:1.5px;
+    background:conic-gradient(from var(--angle),#3B5BFF,#7C4DFF,#14B87E,#3B5BFF);animation:spin-angle 6s linear infinite;
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.75}
+
+  /* Progress bars grow in from the left when they appear */
+  .grow-in{transform-origin:left;animation:grow-x .9s cubic-bezier(.16,1,.3,1) both}
+
+  /* Hero headline: words rise in one after another */
+  .word{display:inline-block;animation:word-up .7s cubic-bezier(.16,1,.3,1) both}
+
+  /* Infinite marquee; pauses on hover */
+  .marquee{mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+  .marquee-track{display:flex;width:max-content;animation:marquee 32s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+
+  /* Landing scroll progress (CSS scroll-driven animation; hidden where unsupported) */
+  .scroll-progress{display:none}
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress{display:block;position:fixed;inset:0 0 auto;height:3px;z-index:60;transform-origin:left;background:linear-gradient(90deg,#3B5BFF,#7C4DFF,#14B87E);
+      animation:grow-x linear both;animation-timeline:scroll(root)}
+  }
+}
+@keyframes spin-angle{to{--angle:360deg}}
+@keyframes grow-x{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes word-up{from{opacity:0;transform:translateY(.45em) rotate(2deg);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}70%{transform:scale(.9)}100%{transform:scale(1)}}
+@keyframes sheet-up{from{transform:translateY(100%)}to{transform:none}}
+@keyframes drawer-in{from{transform:translateX(100%)}to{transform:none}}
+@keyframes bubble-in{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes spin-in{from{transform:rotate(-90deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
+.animate-pop{animation:pop .45s cubic-bezier(.2,.9,.3,1.2)}
+.animate-sheet{animation:sheet-up .38s cubic-bezier(.16,1,.3,1) both}
+@media (min-width:640px){.animate-sheet{animation:scale-in .25s cubic-bezier(.16,1,.3,1) both}}
+.animate-drawer{animation:drawer-in .32s cubic-bezier(.16,1,.3,1) both}
+.animate-bubble{animation:bubble-in .3s cubic-bezier(.16,1,.3,1) both}
+.animate-spin-in{animation:spin-in .4s cubic-bezier(.2,.9,.3,1.2) both}
+
+/* Respect the OS "reduce motion" setting: no movement, instant state changes */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;animation-delay:0ms !important;transition-duration:.01ms !important}
+  .reveal{opacity:1;transform:none}
+  .marquee-track{animation:none}
+  .word{filter:none}
+}

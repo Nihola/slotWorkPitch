@@ -9,7 +9,7 @@ import { t as tr } from '../../i18n'
 
 export interface StepProps { d: OnboardingDraft; set: <K extends keyof OnboardingDraft>(k: K, v: OnboardingDraft[K]) => void; errors: Errors }
 const Err = ({ id, m }: { id: string; m?: string }) => (m ? <p id={id} role="alert" className="mt-2 text-xs font-semibold text-redfg">{m}</p> : null)
-const chip = (on: boolean) => `rounded-full border px-3 py-1.5 text-sm font-semibold transition ${on ? 'border-brand bg-brand text-white' : 'border-slate-300 dark:border-slate-600'}`
+const chip = (on: boolean) => `rounded-full border px-3 py-1.5 text-sm font-semibold transition ${on ? 'border-brand bg-brand text-white' : 'border-line-strong'}`
 
 export function PersonalStep({ d, set, errors }: StepProps) {
   return (<div className="grid gap-4">
@@ -37,7 +37,7 @@ export function JobTypesStep({ d, set, errors }: StepProps) {
   const toggle = (t: JobType) => set('jobTypes', d.jobTypes.includes(t) ? d.jobTypes.filter(x => x !== t) : [...d.jobTypes, t])
   return (<div>
     <div role="group" aria-label={tr('Preferred job types')} className="grid gap-3 sm:grid-cols-2">{TYPES.map(t => (
-      <label key={t.id} className={`cursor-pointer rounded-2xl border-2 p-4 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand ${d.jobTypes.includes(t.id) ? 'border-brand bg-brand/5' : 'border-slate-200 dark:border-slate-700'}`}>
+      <label key={t.id} className={`cursor-pointer rounded-2xl border-2 p-4 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand ${d.jobTypes.includes(t.id) ? 'border-brand bg-brand/5' : 'border-line'}`}>
         <input type="checkbox" className="sr-only" checked={d.jobTypes.includes(t.id)} onChange={() => toggle(t.id)} /><b>{t.label}</b><span className="block text-sm text-muted">{t.text}</span></label>))}</div>
     <Err id="types-err" m={errors.jobTypes} />
   </div>)
@@ -59,10 +59,10 @@ export function AvailabilityStep({ d, set, errors }: StepProps) {
   const addPreset = (p: (typeof PRESETS)[number]) => { const m = new Map(d.cells); p.days.forEach(day => { for (let h = p.from; h < p.to; h++) m.set(cellKey(day, h), mode) }); set('cells', m) }
   return (<div className="grid gap-4">
     <div className="flex flex-wrap items-center gap-3">
-      <div role="radiogroup" aria-label={tr('Paint as')} className="inline-flex rounded-xl border border-slate-300 p-1 dark:border-slate-600">{(['available', 'preferred'] as SlotKind[]).map(k => (
+      <div role="radiogroup" aria-label={tr('Paint as')} className="inline-flex rounded-xl border border-line-strong p-1">{(['available', 'preferred'] as SlotKind[]).map(k => (
         <button key={k} type="button" role="radio" aria-checked={mode === k} onClick={() => setMode(k)} className={`rounded-lg px-3 py-1.5 text-sm font-bold capitalize ${mode === k ? (k === 'available' ? 'bg-mintfill text-white' : 'bg-violet text-white') : ''}`}>{k}</button>))}</div>
       <span className="text-xs text-muted">{tr('Drag across hours to paint. Start on a painted hour to erase.')}</span></div>
-    <div className="rounded-2xl border border-slate-200 p-3 dark:border-slate-700"><AvailabilityCalendar value={d.cells} onChange={c => set('cells', c)} mode={mode} /></div>
+    <div className="rounded-2xl border border-line p-3"><AvailabilityCalendar value={d.cells} onChange={c => set('cells', c)} mode={mode} /></div>
     <div className="flex flex-wrap gap-2" aria-label={tr('Quick add')}>{PRESETS.map(p => <button key={p.label} type="button" onClick={() => addPreset(p)} className={chip(false)}>+ {p.label}</button>)}
       <button type="button" onClick={() => set('cells', new Map())} className={chip(false)}>{tr('Clear all')}</button></div>
     <p className="text-sm font-semibold" aria-live="polite">{weeklyHours(d)} {tr('hours per week marked')}</p><Err id="cells-err" m={errors.cells} />

@@ -20,7 +20,7 @@ export default function AdminJobsPage() {
       {error && <div className={`${card} text-center`}><p className="font-bold">{t('Something went wrong.')}</p><p className="text-slate-400">{t("We couldn't load the jobs. Please try again.")}</p></div>}
       {!error && jobs === null && Array.from({ length: 4 }, (_, i) => <div key={i} className="h-16 animate-pulse rounded-2xl bg-white/5" />)}
       {jobs && shown.length === 0 && <div className={`${card} border-dashed text-center`}><p className="font-bold">{t('No jobs with this status.')}</p></div>}
-      <ul className="grid gap-2">{shown.map(j => (
+      <ul className="stagger grid gap-2">{shown.map(j => (
         <li key={j.id} className="grid gap-2 rounded-2xl border border-white/10 bg-[#0F1430] p-4 sm:grid-cols-[1fr_auto_auto] sm:items-center">
           <div className="min-w-0"><Link to={`/admin/moderation/${j.id}`} className="block truncate font-bold hover:underline">{j.title}</Link><p className="flex flex-wrap items-center gap-x-3 text-sm text-slate-400">{j.company}<VerificationBadge level={j.verification} /><span>{j.type} · {fmtDate(j.postedAt)}</span></p></div>
           <span className={`w-fit rounded-full px-3 py-1 text-xs font-bold ${STATUS_CLS[j.moderation]}`}>{STATUS_LABEL[j.moderation]}</span>

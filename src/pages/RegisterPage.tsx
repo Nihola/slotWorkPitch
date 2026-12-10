@@ -34,7 +34,7 @@ export default function RegisterPage() {
       <form onSubmit={submit} noValidate className="grid gap-4">
         <fieldset><legend className="text-sm font-bold">{t('What are you looking for?')}</legend>
           <div className="mt-2 grid gap-3 sm:grid-cols-2">{ROLES.map(({ id, label, text, Icon }) => (
-            <label key={id} className={`cursor-pointer rounded-2xl border-2 p-4 transition has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand ${role === id ? 'border-brand bg-brand/5' : 'border-slate-200 dark:border-slate-700'}`}>
+            <label key={id} className={`cursor-pointer rounded-2xl border-2 p-4 transition has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand ${role === id ? 'border-brand bg-brand/5' : 'border-line'}`}>
               <input type="radio" name="role" value={id} checked={role === id} onChange={() => { setRole(id); setErrs(s => ({ ...s, role: undefined })) }} className="sr-only" />
               <Icon size={20} className={role === id ? 'text-brandfg' : 'text-slate-400'} /><b className="mt-2 block">{label}</b><span className="text-sm text-muted">{text}</span>
             </label>))}</div>

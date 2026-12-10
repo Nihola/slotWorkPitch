@@ -54,11 +54,11 @@ export default function OnboardingPage() {
         <div className="flex justify-between text-xs font-bold text-muted"><span>{t('Step')} {step + 1} {t('of')} {STEPS.length}</span><span>{STEPS[step]}</span></div>
         <div className="mt-2 h-2 rounded-full bg-slate-200 dark:bg-slate-700"><div className="h-2 rounded-full bg-gradient-to-r from-brand to-violet transition-all duration-500" style={{ width: `${((step + 1) / STEPS.length) * 100}%` }} /></div>
       </div>
-      <h1 ref={head} tabIndex={-1} className="mb-6 mt-6 text-3xl font-extrabold tracking-tight outline-none">{COPY[step]}</h1>
-      <div className="rounded-3xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-[#131839]"><View d={d} set={set} errors={errors} /></div>
+      <h1 ref={head} key={`h${step}`} tabIndex={-1} className="mb-6 mt-6 animate-fade-up text-2xl font-extrabold tracking-tight outline-none sm:text-3xl">{COPY[step]}</h1>
+      <div key={step} className="animate-fade-up rounded-3xl border border-line bg-surface p-5 [animation-delay:60ms]"><View d={d} set={set} errors={errors} /></div>
       {fail && <p role="alert" className="mt-4 rounded-xl bg-red-500/10 p-3 text-sm font-semibold text-redfg">{fail}</p>}
       <div className="mt-6 flex gap-3">
-        {step > 0 && <button onClick={() => { setErrors({}); setStep(step - 1) }} className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-5 py-3 font-bold dark:border-slate-600"><ArrowLeft size={16} />{t('Back')}</button>}
+        {step > 0 && <button onClick={() => { setErrors({}); setStep(step - 1) }} className="inline-flex items-center gap-2 rounded-xl border border-line-strong px-5 py-3 font-bold"><ArrowLeft size={16} />{t('Back')}</button>}
         <button onClick={next} disabled={busy} className="flex-1 rounded-xl bg-gradient-to-br from-brand to-violet py-3 font-bold text-white disabled:opacity-60">{busy ? t('Saving…') : step === STEPS.length - 1 ? t('Finish profile') : t('Continue')}</button>
       </div>
     </div>

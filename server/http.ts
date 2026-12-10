@@ -9,6 +9,9 @@ export const forbidden = (m = 'You do not have access to that.') => new ApiError
 export const notFound = (m = 'Not found.') => new ApiError(404, m, 'not_found')
 export const conflict = (m: string) => new ApiError(409, m, 'conflict')
 
+/** A unique-constraint failure, in either database (SQLite message or Postgres code 23505). */
+export const isUniqueViolation = (e: unknown) => (e as { code?: string })?.code === '23505' || /UNIQUE constraint failed/.test(String((e as Error)?.message))
+
 /** Validates untrusted input. The first problem becomes the user-facing message. */
 export function parse<T>(schema: ZodType<T, any, any>, data: unknown): T {
   const r = schema.safeParse(data)

@@ -8,7 +8,7 @@ import { t } from '../../i18n'
 
 export interface StepProps { d: JobDraft; set: <K extends keyof JobDraft>(k: K, v: JobDraft[K]) => void; errors: Errors }
 const DAYS = [t('Mon'), t('Tue'), t('Wed'), t('Thu'), t('Fri'), t('Sat'), t('Sun')]
-const chip = (on: boolean) => `rounded-full border px-3 py-1.5 text-sm font-semibold transition ${on ? 'border-brand bg-brand text-white' : 'border-slate-300 dark:border-slate-600'}`
+const chip = (on: boolean) => `rounded-full border px-3 py-1.5 text-sm font-semibold transition ${on ? 'border-brand bg-brand text-white' : 'border-line-strong'}`
 const Err = ({ id, m }: { id: string; m?: string }) => (m ? <p id={id} role="alert" className="mt-2 text-xs font-semibold text-redfg">{m}</p> : null)
 const hourLabel = (h: number) => `${String(h).padStart(2, '0')}:00`
 
@@ -27,7 +27,7 @@ export function BasicsStep({ d, set, errors }: StepProps) {
 const PERIODS: Job['salaryPeriod'][] = ['hour', 'day', 'month']
 export function PayStep({ d, set, errors }: StepProps) {
   return (<div className="grid gap-4">
-    <div role="radiogroup" aria-label={t('Pay is per')} className="inline-flex w-fit rounded-xl border border-slate-300 p-1 dark:border-slate-600">{PERIODS.map(p => (
+    <div role="radiogroup" aria-label={t('Pay is per')} className="inline-flex w-fit rounded-xl border border-line-strong p-1">{PERIODS.map(p => (
       <button key={p} type="button" role="radio" aria-checked={d.salaryPeriod === p} onClick={() => set('salaryPeriod', p)} className={`rounded-lg px-4 py-1.5 text-sm font-bold ${d.salaryPeriod === p ? 'bg-brand text-white' : ''}`}>{t('per')} {p}</button>))}</div>
     <div className="grid gap-4 sm:grid-cols-2">
       <TextField id="salaryMin" label={t('Pay (USD)')} type="number" min={0} inputMode="decimal" value={d.salaryMin} onChange={e => set('salaryMin', e.target.value)} error={errors.salaryMin} />
@@ -44,7 +44,7 @@ export function LocationStep({ d, set, errors }: StepProps) {
   return (<div className="grid gap-4">
     <fieldset><legend className="text-sm font-bold">{t('Where does the work happen?')}</legend>
       <div className="mt-2 grid gap-3 sm:grid-cols-3">{MODES.map(m => (
-        <label key={m.id} className={`cursor-pointer rounded-2xl border-2 p-4 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand ${d.workMode === m.id ? 'border-brand bg-brand/5' : 'border-slate-200 dark:border-slate-700'}`}>
+        <label key={m.id} className={`cursor-pointer rounded-2xl border-2 p-4 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand ${d.workMode === m.id ? 'border-brand bg-brand/5' : 'border-line'}`}>
           <input type="radio" name="mode" className="sr-only" checked={d.workMode === m.id} onChange={() => set('workMode', m.id)} /><b>{m.label}</b><span className="block text-sm text-muted">{m.text}</span></label>))}</div>
       <Err id="mode-err" m={errors.workMode} /></fieldset>
     {d.workMode && d.workMode !== 'remote' && (<>
@@ -72,7 +72,7 @@ export function RequirementsStep({ d, set, errors }: StepProps) {
 
 function HourSelect({ label, value, from, to, onChange }: { label: string; value: number; from: number; to: number; onChange: (h: number) => void }) {
   return (<div><label className="text-sm font-bold">{label}
-    <select value={value} onChange={e => onChange(Number(e.target.value))} className="mt-1 w-full rounded-xl border border-slate-300 bg-transparent px-3 py-3 text-sm dark:border-slate-600">
+    <select value={value} onChange={e => onChange(Number(e.target.value))} className="mt-1 w-full rounded-xl border border-line-strong bg-transparent px-3 py-3 text-sm">
       {Array.from({ length: to - from + 1 }, (_, i) => from + i).map(h => <option key={h} value={h} className="text-ink">{hourLabel(h)}</option>)}</select></label></div>)
 }
 export function ScheduleStep({ d, set, errors }: StepProps) {
@@ -90,14 +90,14 @@ export function ScheduleStep({ d, set, errors }: StepProps) {
     <label className="flex items-center gap-3 text-sm font-semibold"><input type="checkbox" checked={d.flexible} onChange={e => set('flexible', e.target.checked)} className="h-5 w-5 accent-brand" />{t('Hours can be adjusted for the right person')}</label>
     <div><p className="text-sm font-bold">{t('Shifts (optional)')}</p><p className="mb-2 text-xs text-muted">{t('Split the day so several people can cover it together.')}</p>
       <div className="grid gap-3">{d.shifts.map((s, i) => (
-        <div key={s.id} className="rounded-2xl border border-slate-200 p-3 dark:border-slate-700">
+        <div key={s.id} className="rounded-2xl border border-line p-3">
           <div className="grid gap-3 sm:grid-cols-[1fr_auto_auto_auto] sm:items-end">
             <TextField id={`shift-label-${i}`} label={`Shift ${i + 1} name`} value={s.label} onChange={e => upd(s.id, { label: e.target.value })} />
             <HourSelect label={t('From')} value={s.startHour} from={WORK_FROM} to={WORK_TO - 1} onChange={h => upd(s.id, { startHour: h })} />
             <HourSelect label={t('To')} value={s.endHour} from={WORK_FROM + 1} to={WORK_TO} onChange={h => upd(s.id, { endHour: h })} />
-            <button type="button" onClick={() => set('shifts', d.shifts.filter(x => x.id !== s.id))} aria-label={`Remove shift ${i + 1}`} className="grid h-12 w-12 place-items-center rounded-xl border border-slate-300 dark:border-slate-600"><Trash2 size={16} /></button>
+            <button type="button" onClick={() => set('shifts', d.shifts.filter(x => x.id !== s.id))} aria-label={`Remove shift ${i + 1}`} className="grid h-12 w-12 place-items-center rounded-xl border border-line-strong"><Trash2 size={16} /></button>
           </div><Err id={`shift-err-${i}`} m={errors[`shift-${i}`]} /></div>))}</div>
-      {d.shifts.length < 4 && <button type="button" onClick={addShift} className="mt-3 inline-flex items-center gap-2 rounded-xl border border-slate-300 px-4 py-2 text-sm font-bold dark:border-slate-600"><Plus size={16} />{t('Add a shift')}</button>}</div>
+      {d.shifts.length < 4 && <button type="button" onClick={addShift} className="mt-3 inline-flex items-center gap-2 rounded-xl border border-line-strong px-4 py-2 text-sm font-bold"><Plus size={16} />{t('Add a shift')}</button>}</div>
   </div>)
 }
 

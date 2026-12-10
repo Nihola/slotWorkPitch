@@ -78,7 +78,7 @@ describe('real-network behaviour', () => {
     render(<MemoryRouter initialEntries={['/employer']}><App /></MemoryRouter>)
     await screen.findByRole('heading', { name: /^Good (morning|afternoon|evening),/, level: 1 }, T)
     await new Promise(r => setTimeout(r, 200)); expect(screen.queryByText('Something went wrong.')).toBeNull()   // jobs have arrived, applications have not
-    await waitFor(() => expect(within(screen.getAllByText('Applications', { selector: 'p' })[0].closest('a')!).getByText('1')).toBeTruthy(), T); restore()
+    await waitFor(() => expect(within(screen.getAllByText('Applications', { selector: 'p' })[0].closest('a')!).getByText('6')).toBeTruthy(), T); restore()   // 6 seeded applications
   })
   it('when the server ends the session, the app returns to sign-in instead of showing errors', async () => {
     await authService.login('seeker@demo.test', DEMO_PASSWORD); const u = userEvent.setup()

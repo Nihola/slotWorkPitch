@@ -4,7 +4,7 @@ export default function LanguageSwitcher({ className = '' }: { className?: strin
   const lang = useSyncExternalStore(subscribe, getLang, getLang)
   return (
     <select aria-label={t('Language')} value={lang} onChange={e => setLang(e.target.value as Lang)}
-      className={`h-10 rounded-xl border border-slate-200 bg-transparent px-2 text-sm font-semibold dark:border-slate-700 ${className}`}>
+      className={`h-10 rounded-xl border border-line bg-transparent px-2 text-sm font-semibold  ${className}`}>
       {LANGS.map(l => <option key={l.code} value={l.code} className="text-ink">{l.native}</option>)}
     </select>
   )

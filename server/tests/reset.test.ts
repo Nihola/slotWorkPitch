@@ -32,7 +32,7 @@ describe('requesting a reset link', () => {
   })
   it('stores only a hash of the token', async () => {
     const { email } = await newUser(s, 'seeker', 'Hash Check'); await s.client().post('/api/auth/forgot-password', { email })
-    const token = tokenOf(lastMail(s).text), rows = all<Record<string, unknown>>(s.db, 'SELECT * FROM password_resets')
+    const token = tokenOf(lastMail(s).text), rows = await all<Record<string, unknown>>(s.db, 'SELECT * FROM password_resets')
     expect(JSON.stringify(rows)).not.toContain(token); expect(rows.some(r => /^[0-9a-f]{64}$/.test(String(r.token_hash)))).toBe(true); expect(token.length).toBeGreaterThanOrEqual(40)
   })
   it('writes the email in the requested language (English if missing or unknown)', async () => {

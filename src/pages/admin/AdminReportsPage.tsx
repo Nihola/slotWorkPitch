@@ -17,7 +17,7 @@ export default function AdminReportsPage() {
   useEffect(load, [load])
   const close = async (r: Report, status: 'resolved' | 'dismissed') => {
     try { await reportService.setStatus(r.id, status); toast(status === 'resolved' ? t('Report resolved') : t('Report dismissed')); load() }
-    catch { toast(t("We couldn't update that report. Please try again.")) }
+    catch { toast(t("We couldn't update that report. Please try again."), 'error') }
   }
   const shown = reports?.filter(r => !onlyOpen || r.status === 'open') ?? []
   const title = (id: string) => jobs.find(j => j.id === id)?.title ?? 'Removed job'
@@ -29,7 +29,7 @@ export default function AdminReportsPage() {
       {error && <div className={`${card} text-center`}><p className="font-bold">{t('Something went wrong.')}</p><p className="text-slate-400">{t("We couldn't load the reports. Please try again.")}</p><button onClick={load} className="mt-3 rounded-xl bg-brand px-4 py-2 font-bold text-white">{t('Try again')}</button></div>}
       {!error && reports === null && Array.from({ length: 3 }, (_, i) => <div key={i} className="h-24 animate-pulse rounded-2xl bg-white/5" />)}
       {reports && shown.length === 0 && <div className={`${card} border-dashed text-center`}><p className="font-bold">{t('No')} {onlyOpen ? t('open ') : ''}{t('reports.')}</p><p className="text-slate-400">{t("You're all caught up.")}</p></div>}
-      <ul className="grid gap-3">{shown.map(r => (
+      <ul className="stagger grid gap-3">{shown.map(r => (
         <li key={r.id} className={card}>
           <div className="flex flex-wrap items-center gap-3"><span className="rounded-full bg-red-500/15 px-3 py-1 text-xs font-extrabold text-redfg">{label(r)}</span>
             <Link to={`/admin/moderation/${r.targetId}`} className="font-bold hover:underline">{title(r.targetId)}</Link><span className="ml-auto text-xs text-muted">{fmtDate(r.createdAt)} · {r.status}</span></div>

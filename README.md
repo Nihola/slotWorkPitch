@@ -1,22 +1,30 @@
 # Slotwork
 
 An availability-first employment marketplace: people paint the hours they can work, and jobs are ranked by how well they fit skills, location **and schedule**.
-One repository, one deployable app: a React front end plus a Node/Express API with a SQLite database. No external services needed.
+One repository, one deployable app: a React front end plus a Node/Express API. Data lives in **Postgres (Neon)** in production and in a local **SQLite** file in development, behind one database layer (`server/db.ts`).
 
-## Run it
-Requires **Node 22.13 or newer** (uses the built-in `node:sqlite`).
+## Run it locally
+Requires **Node 22.13 or newer** (uses the built-in `node:sqlite`). No database server and no `.env` needed.
 ```
 npm install
 npm run dev        # API on :3000 + Vite on :5173 (open http://localhost:5173)
+npm run db:reset   # optional: delete the local database; fresh demo data is created on the next start
 ```
-Demo accounts are created automatically in development (password `demo1234`): `seeker@demo.test`, `employer@demo.test`, `admin@demo.test`.
+Demo accounts are created automatically in development (password `demo1234`): `seeker@demo.test`, `employer@demo.test`, `admin@demo.test`, plus five sample applicants (`c1@demo.test` … `c5@demo.test`).
 
 ### Pitch demo walkthrough
 Start with `npm run dev` and open `http://localhost:5173`. On the sign-in page, choose a demo role to fill its account and password, then sign in. The seeker account has a completed profile, saved marketplace data, an application, and a conversation; the employer account can review that application and post a job; the admin account can review the seeded moderation queue and reports. Demo data is sample content for exercising the product flow, not real customer activity or verified hiring outcomes. The landing page and analytics area do not claim traction metrics.
 
 Demo accounts are seeded on an empty development database. If demo mode is enabled after a database already contains users, only missing demo logins are added; existing data is preserved.
 
-## Deploy
+## Deploy on Vercel (pitch setup)
+1. In the Vercel project, open **Storage → Connect Database → Neon** (or paste any Postgres URL as `DATABASE_URL`). Vercel sets `DATABASE_URL` for you.
+2. Add the environment variable `SEED_DEMO=true` for the pitch (turn it off afterwards: the demo password is public).
+3. Redeploy. On first start the API creates its tables, copies accounts from the older `slotwork_users` table if it exists, and seeds demo data once (guarded by a Postgres lock, so parallel cold starts can't duplicate it).
+
+Without `DATABASE_URL`, Vercel falls back to a temporary SQLite file that is lost between requests; the function log says so.
+
+## Deploy on your own server
 ```
 npm run build      # type-checks client + server, builds the site into dist/
 npm start          # production: serves dist/ and /api on $PORT (default 3000)
@@ -25,7 +33,8 @@ Configuration is by environment variables (see `.env.example`):
 | Variable | Purpose |
 |---|---|
 | `PORT` | HTTP port (default 3000) |
-| `DATABASE_PATH` | SQLite file (default `./data/slotwork.db`). **Back this file up.** |
+| `DATABASE_URL` | Postgres connection string (also read from `POSTGRES_URL`). **Required on Vercel.** When set, it is used instead of SQLite. |
+| `DATABASE_PATH` | SQLite file when `DATABASE_URL` is not set (default `./data/slotwork.db`). **Back this file up.** |
 | `SEED_DEMO` | Demo accounts + sample jobs. Default **off in production**, on in development. Never enable on a public site (shared public password). |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Creates the first administrator once, if none exists. Use a strong password. |
 | `TRUST_PROXY` | `true` only behind a reverse proxy that terminates HTTPS. |
@@ -44,7 +53,7 @@ npm test            # server API + real SMTP delivery, UI against a real in-proc
 
 ## Architecture
 - `src/` React 18 + TypeScript + Tailwind + React Router 7. `src/api/client.ts` is the only code that calls the server; `src/services/*` keep the same function names the pages use.
-- `server/` Express 5. `routes/` (auth, me, jobs, applications, chat, misc, admin), `schemas.ts` (zod validation of every input), `security.ts` (scrypt, sessions, CSRF, rate limit), `db.ts` (schema), `seed.ts`.
+- `server/` Express 5. `routes/` (auth, me, jobs, applications, chat, misc, admin), `schemas.ts` (zod validation of every input), `security.ts` (scrypt, sessions, CSRF, rate limit), `db.ts` (schema + the async database layer: SQL is written once and translated for Postgres), `seed.ts`.
 - Rules live on the server: ownership and roles, application status transitions, moderation decisions, risk scoring, unread counters, notification preferences. The UI only displays results.
 
 ## Security model (what is and is not covered)
@@ -73,4 +82,5 @@ A language selector is in the header, the footer, the sign-in pages and the admi
 - No email confirmation at sign-up, no email notifications for messages or applications, no file uploads (chat paperclip).
 - Employer verification levels are display-only (no workflow to grant them); admin cannot suspend users or edit jobs.
 - Analytics charts and landing statistics are demo data.
-- Rate limiting is in-memory (one server process); use a shared store if you run several. Back up the SQLite file.
+- Rate limiting is in-memory (per server process, so per serverless instance on Vercel); use a shared store for a public launch. Sign-in lockout is stored in the database, so it holds everywhere.
+- The Postgres path is covered by SQL-translation tests and was not run against a live Neon database from this repository; the full test suite runs on SQLite.

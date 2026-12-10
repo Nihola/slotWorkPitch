@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json",
     "build": "npm run typecheck && vite build",
     "start": "node --import tsx server/index.ts --production",
+    "db:reset": "node -e \"for (const f of ['', '-shm', '-wal']) require('fs').rmSync('data/slotwork.db' + f, { force: true })\" && echo Local database deleted. It is recreated with fresh demo data on the next npm run dev.",
     "lint": "eslint src server",
     "test": "vitest run",
     "test:server": "vitest run server/tests",

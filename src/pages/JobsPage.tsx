@@ -31,7 +31,7 @@ export default function JobsPage() {
   }, [ranked, parsed, types, remoteOnly, fitOnly, sort])
   const activeFilters = types.length + (remoteOnly ? 1 : 0) + (fitOnly ? 1 : 0)
   const clear = () => { setQ(''); setTypes([]); setRemoteOnly(false); setFitOnly(false) }
-  const chip = (on: boolean) => `rounded-full border px-3 py-1.5 text-sm font-semibold ${on ? 'border-brand bg-brand text-white' : 'border-slate-300 dark:border-slate-600'}`
+  const chip = (on: boolean) => `rounded-full border px-3 py-1.5 text-sm font-semibold ${on ? 'border-brand bg-brand text-white' : 'border-line-strong'}`
 
   return (
     <div className="grid gap-5 pb-16">
@@ -42,34 +42,34 @@ export default function JobsPage() {
         <div className="relative"><Search size={18} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true" />
           <label htmlFor="job-search" className="sr-only">{tr('Search jobs, skills, companies')}</label>
           <input id="job-search" type="search" value={q} onChange={e => setQ(e.target.value)} placeholder={tr('Try “Part-time English teaching jobs after 5pm in Tashkent”')}
-            className="w-full rounded-2xl border border-slate-300 bg-white py-3.5 pl-10 pr-10 text-sm shadow-sm dark:border-slate-600 dark:bg-[#131839]" />
+            className="w-full rounded-2xl border border-line-strong bg-surface py-3.5 pl-10 pr-10 text-sm shadow-sm" />
           {q && <button onClick={() => setQ('')} aria-label={tr('Clear search')} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"><X size={16} /></button>}</div>
         {q.trim() && parsed.chips.length > 0 && <p className="flex flex-wrap items-center gap-2 text-sm" aria-label={tr('Understood as')}><span className="text-muted">{tr('Understood as:')}</span>{parsed.chips.map(c => <span key={c} className="rounded-full bg-brand/10 px-3 py-1 text-xs font-bold text-brandfg">{c}</span>)}</p>}
         <div className="flex flex-wrap items-center gap-2">
-          <button onClick={() => setShowFilters(s => !s)} aria-expanded={showFilters} className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold md:hidden dark:border-slate-600"><SlidersHorizontal size={16} />{tr('Filters')}{activeFilters > 0 && ` (${activeFilters})`}</button>
+          <button onClick={() => setShowFilters(s => !s)} aria-expanded={showFilters} className="inline-flex items-center gap-2 rounded-xl border border-line-strong px-3 py-2 text-sm font-bold md:hidden"><SlidersHorizontal size={16} />{tr('Filters')}{activeFilters > 0 && ` (${activeFilters})`}</button>
           <div className={`${showFilters ? 'flex' : 'hidden'} flex-wrap items-center gap-2 md:flex`} role="group" aria-label={tr('Filters')}>
             {TYPES.map(t => <button key={t} aria-pressed={types.includes(t)} onClick={() => setTypes(l => l.includes(t) ? l.filter(x => x !== t) : [...l, t])} className={chip(types.includes(t))}>{tr(t)}</button>)}
             <button aria-pressed={remoteOnly} onClick={() => setRemoteOnly(v => !v)} className={chip(remoteOnly)}>{tr('Remote only')}</button>
             <button aria-pressed={fitOnly} onClick={() => setFitOnly(v => !v)} className={chip(fitOnly)}>{tr('Fits my schedule (80%+)')}</button>
           </div>
-          <label className="ml-auto text-sm font-bold">{tr('Sort')} <select value={sort} onChange={e => setSort(e.target.value as Sort)} className="ml-1 rounded-xl border border-slate-300 bg-transparent px-2 py-2 dark:border-slate-600">
+          <label className="ml-auto text-sm font-bold">{tr('Sort')} <select value={sort} onChange={e => setSort(e.target.value as Sort)} className="ml-1 rounded-xl border border-line-strong bg-transparent px-2 py-2">
             <option value="match" className="text-ink">{tr('Best match')}</option><option value="newest" className="text-ink">{tr('Newest')}</option><option value="pay" className="text-ink">{tr('Highest pay')}</option></select></label>
         </div>
       </div>
 
-      <details open className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-[#131839]">
+      <details open className="rounded-2xl border border-line bg-surface p-4">
         <summary className="cursor-pointer text-sm font-bold">{tr('Your availability ·')} {cells.size} {tr('hours per week')}</summary>
         <p className="mb-2 mt-1 text-xs text-muted">{tr('Drag to paint the hours you can work. Match scores update instantly and are saved to your profile.')}</p>
         <AvailabilityCalendar value={cells} onChange={setCells} />
       </details>
 
-      <section aria-live="polite" aria-labelledby="results-h" className="grid gap-3">
+      <section aria-live="polite" aria-labelledby="results-h" className="stagger grid gap-3">
         <h2 id="results-h" className="sr-only">{tr('Search results')}</h2>
         {!loading && !error && <p className="text-sm font-semibold text-muted">{plural(results.length, { one: '{n} opportunity', few: '{n} opportunities', many: '{n} opportunities', other: '{n} opportunities' })}</p>}
         {loading && Array.from({ length: 4 }, (_, i) => <div key={i} className="h-28 animate-pulse rounded-2xl bg-slate-200 dark:bg-slate-800" />)}
         {error && <div className="rounded-2xl border p-6 text-center"><p className="font-bold">{tr('Something went wrong.')}</p><p className="text-muted">{tr("We couldn't load your opportunities. Please try again.")}</p>
           <button onClick={reload} className="mt-3 rounded-xl bg-brand px-4 py-2 font-bold text-white">{tr('Try again')}</button></div>}
-        {!loading && !error && results.length === 0 && <div className="rounded-3xl border border-dashed border-slate-300 p-10 text-center dark:border-slate-600"><p className="font-bold">{tr('No jobs match your search.')}</p><p className="text-muted">{tr('Try fewer filters or a broader search.')}</p><button onClick={clear} className="mt-3 font-bold text-brandfg">{tr('Clear search and filters')}</button></div>}
+        {!loading && !error && results.length === 0 && <div className="rounded-3xl border border-dashed border-line-strong p-10 text-center"><p className="font-bold">{tr('No jobs match your search.')}</p><p className="text-muted">{tr('Try fewer filters or a broader search.')}</p><button onClick={clear} className="mt-3 font-bold text-brandfg">{tr('Clear search and filters')}</button></div>}
         {!loading && !error && results.map(({ job, match }) => <JobCard key={job.id} job={job} match={match} saved={isSaved(job.id)} onToggleSave={() => toggle(job.id)} />)}
       </section>
     </div>
