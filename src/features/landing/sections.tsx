@@ -1,6 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, BadgeCheck, CalendarClock, Flag, Languages, Lock, MessageCircle, ShieldCheck, Sparkles, Star, Users } from 'lucide-react'
+import { ArrowRight, BadgeCheck, CalendarClock, Flag, Lock, MessageCircle, ShieldCheck, Sparkles, Star, Users } from 'lucide-react'
 import AvailabilityCalendar from '../../components/AvailabilityCalendar'
 import JobCard from '../../components/JobCard'
 import MatchScore from '../../components/MatchScore'
@@ -81,7 +81,6 @@ export function Hero() {
         <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-muted">
           <li className="inline-flex items-center gap-1.5"><ShieldCheck size={16} className="text-mintfg" aria-hidden="true" />{tr('Moderated jobs')}</li>
           <li className="inline-flex items-center gap-1.5"><CalendarClock size={16} className="text-brandfg" aria-hidden="true" />{tr('Matched to your hours')}</li>
-          <li className="inline-flex items-center gap-1.5"><Languages size={16} className="text-violetfg" aria-hidden="true" />English · Русский · Oʻzbekcha</li>
         </ul>
         <p className="mt-3 text-sm text-muted">{tr('Free for job seekers · Every job is reviewed before it goes live')}</p>
       </div>
