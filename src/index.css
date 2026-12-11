@@ -160,3 +160,9 @@ html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-
 @media (hover:none){
   .spotlight::before,:is(a,button).from-brand.to-violet::after{display:none}
 }
+
+/* Native dropdown lists follow the theme (browsers otherwise mix a dark list with dark text) */
+select{color-scheme:inherit}
+option,optgroup{background-color:rgb(var(--surface));color:#0B1030}
+.dark option,.dark optgroup{color:#E8ECF8}
+option:disabled{color:var(--muted)}

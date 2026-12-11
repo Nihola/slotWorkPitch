@@ -17,8 +17,8 @@ export function SelectField({ label, error, id, options, ...rest }: { label: str
     <div>
       <label htmlFor={id} className="text-sm font-bold">{label}</label>
       <select id={id} aria-invalid={!!error} aria-describedby={error ? `${id}-err` : undefined} className={`${input} ${ring(error)}`} {...rest}>
-        <option value="" className="text-ink">{t('Choose…')}</option>
-        {options.map(o => <option key={o} value={o} className="text-ink">{t(o)}</option>)}
+        <option value="">{t('Choose…')}</option>
+        {options.map(o => <option key={o} value={o}>{t(o)}</option>)}
       </select>
       {error && <p id={`${id}-err`} role="alert" className="mt-1 text-xs font-semibold text-redfg">{error}</p>}
     </div>

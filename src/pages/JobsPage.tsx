@@ -53,7 +53,7 @@ export default function JobsPage() {
             <button aria-pressed={fitOnly} onClick={() => setFitOnly(v => !v)} className={chip(fitOnly)}>{tr('Fits my schedule (80%+)')}</button>
           </div>
           <label className="ml-auto text-sm font-bold">{tr('Sort')} <select value={sort} onChange={e => setSort(e.target.value as Sort)} className="ml-1 rounded-xl border border-line-strong bg-transparent px-2 py-2">
-            <option value="match" className="text-ink">{tr('Best match')}</option><option value="newest" className="text-ink">{tr('Newest')}</option><option value="pay" className="text-ink">{tr('Highest pay')}</option></select></label>
+            <option value="match">{tr('Best match')}</option><option value="newest">{tr('Newest')}</option><option value="pay">{tr('Highest pay')}</option></select></label>
         </div>
       </div>
 

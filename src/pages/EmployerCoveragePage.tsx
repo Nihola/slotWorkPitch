@@ -78,7 +78,7 @@ export default function EmployerCoveragePage() {
           <p className="text-muted">{t('Combine candidates to cover every required hour.')}</p></div>
         <label className="text-sm font-bold">{t('Job')}
           <select value={job.id} onChange={e => nav(`/employer/jobs/${e.target.value}`)} className="ml-2 rounded-xl border border-line bg-transparent px-3 py-2">
-            {jobs.map(j => <option key={j.id} value={j.id} className="text-ink">{j.title}</option>)}</select></label>
+            {jobs.map(j => <option key={j.id} value={j.id}>{j.title}</option>)}</select></label>
       </div>
 
       <section className={card}>

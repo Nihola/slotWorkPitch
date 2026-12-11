@@ -48,8 +48,8 @@ export default function EmployerApplicationsPage() {
     <div className="grid gap-5 pb-16">
       <div><h1 className="text-3xl font-extrabold tracking-tight">{t('Applications')}</h1><p className="text-muted">{t("Review candidates and move them through hiring. They're notified at every step.")}</p></div>
       <div className="flex flex-wrap gap-3 text-sm font-bold">
-        <label>{t('Job')} <select value={jobFilter} onChange={e => setParams(e.target.value === 'all' ? {} : { job: e.target.value })} className={sel}><option value="all" className="text-ink">{t('All jobs')}</option>{jobs.map(j => <option key={j.id} value={j.id} className="text-ink">{j.title}</option>)}</select></label>
-        <label>{t('Status')} <select value={status} onChange={e => setStatus(e.target.value as ApplicationStatus | 'all')} className={sel}><option value="all" className="text-ink">{t('All')}</option>{(Object.keys(STATUS_META) as ApplicationStatus[]).map(s => <option key={s} value={s} className="text-ink">{STATUS_META[s].label}</option>)}</select></label>
+        <label>{t('Job')} <select value={jobFilter} onChange={e => setParams(e.target.value === 'all' ? {} : { job: e.target.value })} className={sel}><option value="all">{t('All jobs')}</option>{jobs.map(j => <option key={j.id} value={j.id}>{j.title}</option>)}</select></label>
+        <label>{t('Status')} <select value={status} onChange={e => setStatus(e.target.value as ApplicationStatus | 'all')} className={sel}><option value="all">{t('All')}</option>{(Object.keys(STATUS_META) as ApplicationStatus[]).map(s => <option key={s} value={s}>{STATUS_META[s].label}</option>)}</select></label>
       </div>
       {error && <div className="rounded-2xl border p-6 text-center"><p className="font-bold">{t('Something went wrong.')}</p><p className="text-muted">{t("We couldn't load applications. Please try again.")}</p><button onClick={load} className="mt-3 rounded-xl bg-brand px-4 py-2 font-bold text-white">{t('Try again')}</button></div>}
       {!error && apps === null && Array.from({ length: 3 }, (_, i) => <div key={i} className="h-32 animate-pulse rounded-2xl bg-slate-200 dark:bg-slate-800" />)}

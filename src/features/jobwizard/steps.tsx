@@ -73,7 +73,7 @@ export function RequirementsStep({ d, set, errors }: StepProps) {
 function HourSelect({ label, value, from, to, onChange }: { label: string; value: number; from: number; to: number; onChange: (h: number) => void }) {
   return (<div><label className="text-sm font-bold">{label}
     <select value={value} onChange={e => onChange(Number(e.target.value))} className="mt-1 w-full rounded-xl border border-line-strong bg-transparent px-3 py-3 text-sm">
-      {Array.from({ length: to - from + 1 }, (_, i) => from + i).map(h => <option key={h} value={h} className="text-ink">{hourLabel(h)}</option>)}</select></label></div>)
+      {Array.from({ length: to - from + 1 }, (_, i) => from + i).map(h => <option key={h} value={h}>{hourLabel(h)}</option>)}</select></label></div>)
 }
 export function ScheduleStep({ d, set, errors }: StepProps) {
   const toggleDay = (i: number) => set('days', d.days.includes(i) ? d.days.filter(x => x !== i) : [...d.days, i])
